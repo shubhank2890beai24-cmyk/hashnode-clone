@@ -2,6 +2,11 @@
 
 A blogging platform for developers, built with MongoDB, Express, React and Node.js.
 
+**Live site:** https://hashnode-clone-nu.vercel.app
+
+**API:** https://hashnode-clone-ikx6.onrender.com/api/posts
+
+The free backend sleeps when unused, so the first load can take about a minute.
 ## Features
 
 - Register, log in and log out
