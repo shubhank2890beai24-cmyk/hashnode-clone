@@ -12,8 +12,10 @@ exports.getProfile = async (req, res) => {
   const user = await User.findById(id).select('name bio avatarUrl');
   if (!user) return res.status(404).json({ message: 'User not found' });
 
-  const posts = await Post.find({ author: id, status: 'published' }).sort('-createdAt');
-  res.json({ user, posts });
+  const posts = await Post.find({ author: id, status: 'published' })
+  .sort('-createdAt')
+  .populate('author', 'name')
+  .populate('tags', 'name slug');
 };
 
 exports.updateProfile = async (req, res) => {
