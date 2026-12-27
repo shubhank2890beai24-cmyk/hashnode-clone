@@ -1,9 +1,9 @@
 const bcrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+const generateToken = require('../utils/generateToken');
 
 const reply = (res, status, user) => {
-  const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '7d' });
+  const token = generateToken(user._id);
   res.status(status).json({ token, user: { id: user._id, name: user.name, email: user.email } });
 };
 
