@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import api from '../api/axios';
-import PostCard from '../components/PostCard';
+import PostList from '../components/PostList';
+import LoadingSpinner from '../components/LoadingSpinner';
+import ErrorMessage from '../components/ErrorMessage';
 
 export default function Feed() {
   const [posts, setPosts] = useState([]);
@@ -27,13 +29,11 @@ export default function Feed() {
         onChange={(e) => setSearch(e.target.value)}
       />
 
-      {error && <p>{error}</p>}
-      {loading && <p>Loading...</p>}
+      {error && <ErrorMessage text={error} />}
+      {loading && <LoadingSpinner />}
       {!loading && !error && posts.length === 0 && <p>No posts found.</p>}
 
-      {posts.map((post) => (
-        <PostCard key={post._id} post={post} />
-      ))}
+      <PostList posts={posts} />
     </div>
   );
 }

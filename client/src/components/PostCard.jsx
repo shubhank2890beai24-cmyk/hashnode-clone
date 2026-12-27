@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import TagPill from './TagPill';
 
 export default function PostCard({ post }) {
   return (
@@ -9,9 +10,7 @@ export default function PostCard({ post }) {
       <small>
         <Link to={`/profile/${post.author?._id}`}>{post.author?.name}</Link>
         {' · '}{new Date(post.createdAt).toLocaleDateString()}{' '}
-        {post.tags.map((t) => (
-          <Link key={t._id} to={`/tag/${t.slug}`}> #{t.name}</Link>
-        ))}
+        {post.tags.map((t) => <TagPill key={t._id} tag={t} />)}
       </small>
     </div>
   );

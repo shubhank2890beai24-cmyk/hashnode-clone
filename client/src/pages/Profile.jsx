@@ -1,6 +1,6 @@
 import { useParams } from 'react-router-dom';
 import useFetch from '../hooks/useFetch';
-import PostCard from '../components/PostCard';
+import PostList from '../components/PostList';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
 
@@ -17,7 +17,7 @@ export default function Profile() {
       <h1>{data.user.name}</h1>
       <p>{data.user.bio}</p>
       {data.posts.length === 0 && <p>No posts yet.</p>}
-      {data.posts.map((p) => <PostCard key={p._id} post={p} />)}
+      <PostList posts={data.posts} />
     </div>
   );
 }

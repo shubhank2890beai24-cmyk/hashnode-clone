@@ -1,6 +1,6 @@
 import { useParams } from 'react-router-dom';
 import useFetch from '../hooks/useFetch';
-import PostCard from '../components/PostCard';
+import PostList from '../components/PostList';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
 
@@ -15,7 +15,7 @@ export default function TagPage() {
     <div>
       <h1>#{slug}</h1>
       {posts.length === 0 && <p>No posts yet.</p>}
-      {posts.map((p) => <PostCard key={p._id} post={p} />)}
+      <PostList posts={posts} />
     </div>
   );
 }
