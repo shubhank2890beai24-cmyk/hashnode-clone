@@ -1,17 +1,18 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import api from '../api/axios';
+import useFetch from '../hooks/useFetch';
+import LoadingSpinner from '../components/LoadingSpinner';
+import ErrorMessage from '../components/ErrorMessage';
 
 export default function Tags() {
-  const [tags, setTags] = useState([]);
+  const { data: tags, error } = useFetch('/tags');
 
-  useEffect(() => {
-    api.get('/tags').then((res) => setTags(res.data));
-  }, []);
+  if (error) return <ErrorMessage text={error} />;
+  if (!tags) return <LoadingSpinner />;
 
   return (
     <div>
       <h1>All tags</h1>
+      {tags.length === 0 && <p>No tags yet.</p>}
       {tags.map((t) => (
         <p key={t.slug}><Link to={`/tag/${t.slug}`}>#{t.name}</Link> ({t.count})</p>
       ))}

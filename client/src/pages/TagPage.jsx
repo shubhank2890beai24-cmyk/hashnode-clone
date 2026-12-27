@@ -1,19 +1,20 @@
-import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import api from '../api/axios';
+import useFetch from '../hooks/useFetch';
 import PostCard from '../components/PostCard';
+import LoadingSpinner from '../components/LoadingSpinner';
+import ErrorMessage from '../components/ErrorMessage';
 
 export default function TagPage() {
   const { slug } = useParams();
-  const [posts, setPosts] = useState([]);
+  const { data: posts, error } = useFetch(`/tags/${slug}/posts`);
 
-  useEffect(() => {
-    api.get(`/tags/${slug}/posts`).then((res) => setPosts(res.data));
-  }, [slug]);
+  if (error) return <ErrorMessage text={error} />;
+  if (!posts) return <LoadingSpinner />;
 
   return (
     <div>
       <h1>#{slug}</h1>
+      {posts.length === 0 && <p>No posts yet.</p>}
       {posts.map((p) => <PostCard key={p._id} post={p} />)}
     </div>
   );

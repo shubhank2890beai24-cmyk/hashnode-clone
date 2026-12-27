@@ -1,19 +1,24 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../api/axios';
+import useFetch from '../hooks/useFetch';
+import LoadingSpinner from '../components/LoadingSpinner';
+import ErrorMessage from '../components/ErrorMessage';
 
 export default function Dashboard() {
-  const [posts, setPosts] = useState([]);
-
-  useEffect(() => {
-    api.get('/posts/mine').then((res) => setPosts(res.data));
-  }, []);
+  const { data: posts, setData, error } = useFetch('/posts/mine');
 
   const remove = async (id) => {
     if (!window.confirm('Delete this post?')) return;
-    await api.delete(`/posts/${id}`);
-    setPosts(posts.filter((p) => p._id !== id));
+    try {
+      await api.delete(`/posts/${id}`);
+      setData(posts.filter((p) => p._id !== id));
+    } catch {
+      window.alert('Could not delete the post');
+    }
   };
+
+  if (error) return <ErrorMessage text={error} />;
+  if (!posts) return <LoadingSpinner />;
 
   return (
     <div>
