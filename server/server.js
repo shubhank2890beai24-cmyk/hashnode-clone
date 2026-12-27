@@ -13,7 +13,9 @@ app.use('/api/posts', require('./routes/postRoutes'));
 app.use('/api/tags', require('./routes/tagRoutes'));
 app.use('/api/users', require('./routes/userRoutes'));
 
+
 app.get('/', (req, res) => res.send('API is running'));
+app.use(require('./middleware/errorMiddleware'));
 
 const PORT = process.env.PORT || 5000;
 
