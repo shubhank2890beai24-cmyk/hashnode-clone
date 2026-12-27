@@ -22,7 +22,11 @@ export default function Feed() {
 
   return (
     <div>
-      <h1>Latest posts</h1>
+      <div className="hero">
+        <h1>Latest posts</h1>
+        <p>Stories and tutorials from developers.</p>
+      </div>
+
       <input
         placeholder="Search by title"
         value={search}

@@ -11,17 +11,15 @@ export default function Navbar() {
       {user ? (
         <>
           <Link to="/dashboard">Dashboard</Link>
-          <Link to="/editor/new">New post</Link>
           <Link to="/settings">Settings</Link>
-          {user.avatarUrl && (
-            <img src={user.avatarUrl} alt="" className="avatar" />
-          )}{' '}
-          {user.name} <button onClick={logout}>Logout</button>
+          <Link to="/editor/new" className="write">Write</Link>
+          {user.avatarUrl && <img src={user.avatarUrl} alt="" className="avatar" />}
+          <button onClick={logout}>Logout</button>
         </>
       ) : (
         <>
           <Link to="/login">Login</Link>
-          <Link to="/register">Register</Link>
+          <Link to="/register" className="write">Register</Link>
         </>
       )}
     </nav>
