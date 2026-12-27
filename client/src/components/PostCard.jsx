@@ -3,7 +3,7 @@ import TagPill from './TagPill';
 
 export default function PostCard({ post }) {
   return (
-    <div>
+    <div className="card">
       {post.coverImage && <img src={post.coverImage} alt="" />}
       <h2><Link to={`/post/${post.slug}`}>{post.title}</Link></h2>
       <p>{post.excerpt}</p>

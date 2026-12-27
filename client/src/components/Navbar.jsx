@@ -6,22 +6,21 @@ export default function Navbar() {
 
   return (
     <nav>
-      <Link to="/">Hashnode Clone</Link>{' | '}
-      <Link to="/tags">Tags</Link>{' | '}
+      <Link to="/" className="logo">Hashnode Clone</Link>
+      <Link to="/tags">Tags</Link>
       {user ? (
         <>
-          <Link to="/dashboard">Dashboard</Link>{' | '}
-          <Link to="/editor/new">New post</Link>{' | '}
-          <Link to="/settings">Settings</Link>{' | '}
+          <Link to="/dashboard">Dashboard</Link>
+          <Link to="/editor/new">New post</Link>
+          <Link to="/settings">Settings</Link>
           {user.avatarUrl && (
-            <img src={user.avatarUrl} alt="" width="24" height="24"
-              style={{ borderRadius: '50%', verticalAlign: 'middle' }} />
+            <img src={user.avatarUrl} alt="" className="avatar" />
           )}{' '}
           {user.name} <button onClick={logout}>Logout</button>
         </>
       ) : (
         <>
-          <Link to="/login">Login</Link>{' | '}
+          <Link to="/login">Login</Link>
           <Link to="/register">Register</Link>
         </>
       )}
